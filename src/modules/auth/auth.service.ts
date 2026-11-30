@@ -5,6 +5,7 @@ import { AppError } from "../../errors/AppError";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import config from "../../config";
 
+
 // create user
 const createUserIntoDB = async (payload: ICreateUserPayload) => {
   const { name, email, password, role } = payload;

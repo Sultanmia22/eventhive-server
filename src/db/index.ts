@@ -7,8 +7,9 @@ export const pool = new Pool({
 
 export const initDB = async () => {
   try {
-    // user table
-    await pool.query(`
+
+    // user table 
+  await pool.query(`
   CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,

@@ -10,7 +10,7 @@ const createUser = async (req: Request, res: Response, next: NextFunction) => {
         const result = await authService.createUserIntoDB(userData)
 
         sendResponse(res,{
-            statusCode: 200,
+            statusCode: 201,
             success: true,
             message: "User Created Successfully!",
             data: result

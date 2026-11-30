@@ -1,25 +1,36 @@
-import type { NextFunction, Request, Response } from "express";
+import type { ErrorRequestHandler } from "express";
+import { ZodError } from "zod";
+import { AppError } from "../errors/AppError";
 
-interface AppError extends Error {
-    status?: number,
-    statusCode?: number,
-}
+export const globalErrorHandler: ErrorRequestHandler = (
+  err,
+  _req,
+  res,
+  _next,
+) => {
+  let statusCode = 500;
+  let message = "Internal Server Error";
+  let errors: { path: string; message: string }[] | undefined;
 
-export const globalErrorHandler = ((err: AppError, req: Request, res: Response, next: NextFunction) => {
-  let statusCode = err.status || err.statusCode || 500;
-  let message = err.message || "Internal Server Error";
-
-  if (err.name === "ValidationError") {
+  if (err instanceof AppError) {
+    statusCode = err.statusCode;
+    message = err.message;
+  } else if (err instanceof ZodError) {
     statusCode = 400;
-    message = "Invalid data provided";
+    message = "Validation failed";
+    errors = err.issues.map((issue) => ({
+      path: String(issue.path[issue.path.length - 1] ?? issue.path.join(".")),
+      message: issue.message,
+    }));
+  } else if (err instanceof Error) {
+    message = err.message;
   }
 
-  console.log(message)
+  console.error(err);
 
   res.status(statusCode).json({
     success: false,
-    error: message,
+    message,
+    ...(errors && { errors }),
   });
-
-  
-});
+};

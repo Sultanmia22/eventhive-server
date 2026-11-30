@@ -3,6 +3,7 @@ import cors from "cors"
 import { initDB } from './db';
 import { globalErrorHandler } from './middleware/globalErrorHandler';
 import { authRoute } from './modules/auth/auth.routes';
+import { eventRoute } from './modules/event/event.routes';
 const app: Express = express();
 
 // Middleware
@@ -22,8 +23,12 @@ app.use(express.urlencoded())
 initDB()
 
 
-// Feature routes 
+//! Feature routes 
+// auth routes
 app.use('/api/v1/auth',authRoute)
+
+// event routes
+app.use('/api/v1/events',eventRoute)
 
 
 // Root API end point
