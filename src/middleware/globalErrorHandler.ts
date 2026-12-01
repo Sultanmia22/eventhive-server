@@ -10,7 +10,7 @@ export const globalErrorHandler: ErrorRequestHandler = (
 ) => {
   let statusCode = 500;
   let message = "Internal Server Error";
-  let errors: { path: string; message: string }[] | undefined;
+  let errors: { field: string; message: string }[] | undefined;
 
   if (err instanceof AppError) {
     statusCode = err.statusCode;
@@ -19,7 +19,7 @@ export const globalErrorHandler: ErrorRequestHandler = (
     statusCode = 400;
     message = "Validation failed";
     errors = err.issues.map((issue) => ({
-      path: String(issue.path[issue.path.length - 1] ?? issue.path.join(".")),
+      field: String(issue.path[issue.path.length - 1] ?? issue.path.join(".")),
       message: issue.message,
     }));
   } else if (err instanceof Error) {

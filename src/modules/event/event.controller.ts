@@ -8,7 +8,7 @@ const createEvents = async (req: Request, res: Response, next: NextFunction) => 
         const event = await eventService.createEventIntoDB(req.body, organizerId) ;
 
         sendResponse(res,{
-            statusCode: 200,
+            statusCode: 201,
             success: true,
             message: "Event created successfully",
             data: event

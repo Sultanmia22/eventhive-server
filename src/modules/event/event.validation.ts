@@ -20,9 +20,6 @@ const createEventValidationSchema = z.object({
     .string("Event date is required")
     .refine((val) => !isNaN(Date.parse(val)), {
       message: "Invalid date format (use ISO 8601 format, e.g., 2026-12-25T18:00:00Z)",
-    })
-    .refine((val) => new Date(val) > new Date(), {
-      message: "Event date must be in the future",
     }),
 
   location: z
