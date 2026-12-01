@@ -5,10 +5,19 @@ import { AppError } from "../../errors/AppError";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import config from "../../config";
 
-
 // create user
 const createUserIntoDB = async (payload: ICreateUserPayload) => {
   const { name, email, password, role } = payload;
+
+  // check if user already exists
+  const existing = await pool.query(`SELECT id FROM users WHERE email = $1`, [
+    email,
+  ]);
+
+
+  if (existing.rows.length > 0) {
+    throw new AppError(409, "Email already registered");
+  }
 
   // Hash Password
   const hashPassword = await bcrypt.hash(password, 10);
@@ -25,7 +34,7 @@ const createUserIntoDB = async (payload: ICreateUserPayload) => {
   //delete password from response
   delete result.rows[0].password;
 
-  return result;
+  return result.rows[0];
 };
 
 // login user
