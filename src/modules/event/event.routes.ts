@@ -14,4 +14,9 @@ router.post(
   eventController.createEvents,
 );
 
+router.get(
+  "/",
+  eventController.getAllEvents,
+);
+
 export const eventRoute = router;
