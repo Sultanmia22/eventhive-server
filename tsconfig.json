@@ -9,7 +9,7 @@
     // See also https://aka.ms/tsconfig/module
     "module": "esnext",
     "target": "esnext",
-    "types": ["node"],
+    // "types": ["node"] removed - TypeScript auto-discovers @types/* packages
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
