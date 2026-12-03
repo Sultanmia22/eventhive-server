@@ -51,9 +51,16 @@ const eventIdParamsSchema = z.object({
     }),
 })
 
-
+// EventUpdate Validation schema
+const updateEventValidationSchema = createEventValidationSchema
+  .partial()
+  .refine(
+    (data) => Object.values(data).some((v) => v !== undefined),
+    { message: "At least one field is required to update" },
+  );
 
 export const EventValidations = {
   createEventValidationSchema,
-  eventIdParamsSchema
+  eventIdParamsSchema,
+  updateEventValidationSchema
 };

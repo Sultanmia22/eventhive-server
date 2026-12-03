@@ -24,6 +24,23 @@ router.get(
 router.get("/:id", validateRequest(EventValidations.eventIdParamsSchema,'params'), eventController.getSingleEvent);
 
 
+// update event route
+router.patch(
+  "/:id",
+  auth(USER_ROLE.organizer),
+  validateRequest(EventValidations.eventIdParamsSchema, "params"),
+  validateRequest(EventValidations.updateEventValidationSchema, "body"),
+  eventController.updateEvent
+);
+
+
+// delete event route
+router.delete(
+  "/:id",
+  auth(USER_ROLE.organizer),
+  validateRequest(EventValidations.eventIdParamsSchema, "params"),
+  eventController.deleteEvent
+);
 
 
 export const eventRoute = router;
