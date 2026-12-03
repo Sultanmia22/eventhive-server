@@ -1,3 +1,4 @@
+/// <reference path="./middleware/index.d.ts" />
 import express, { type Express, type Request, type Response } from 'express';
 import cors from "cors"
 import { initDB } from './db';
@@ -20,8 +21,8 @@ app.use(express.text())
 app.use(express.urlencoded())
 
 
-// Data base Function here
-initDB()
+// Data base Function here - lazy init for serverless
+initDB().catch(() => {});
 
 
 //! Feature routes 
