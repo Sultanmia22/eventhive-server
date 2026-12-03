@@ -19,4 +19,11 @@ router.get(
   eventController.getAllEvents,
 );
 
+
+// get single event route 
+router.get("/:id", validateRequest(EventValidations.eventIdParamsSchema,'params'), eventController.getSingleEvent);
+
+
+
+
 export const eventRoute = router;

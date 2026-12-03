@@ -7,9 +7,8 @@ export const pool = new Pool({
 
 export const initDB = async () => {
   try {
-
-    // user table 
-  await pool.query(`
+    // user table
+    await pool.query(`
   CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -38,6 +37,21 @@ export const initDB = async () => {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
   `);
+
+    // booking table
+   await pool.query(`
+      CREATE TABLE IF NOT EXISTS bookings (
+        id SERIAL PRIMARY KEY,
+        event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+        attendee_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+        total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
+        status VARCHAR(20) NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+
 
     console.log("Database Connected!!");
   } catch (er) {

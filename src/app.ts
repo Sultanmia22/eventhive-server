@@ -4,6 +4,7 @@ import { initDB } from './db';
 import { globalErrorHandler } from './middleware/globalErrorHandler';
 import { authRoute } from './modules/auth/auth.routes';
 import { eventRoute } from './modules/event/event.routes';
+import { bookingRoute } from './modules/bookings/booking.route';
 const app: Express = express();
 
 // Middleware
@@ -29,6 +30,11 @@ app.use('/api/v1/auth',authRoute)
 
 // event routes
 app.use('/api/v1/events',eventRoute)
+
+
+// booking routes 
+
+app.use('/api/v1/bookings', bookingRoute);
 
 
 // Root API end point
