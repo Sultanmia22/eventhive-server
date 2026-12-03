@@ -22,6 +22,19 @@ const createBookingValidationSchema = z.object({
     .min(1, "Must be at least 1"),
 });
 
+// bookingIdParamsSchema
+const bookingIdParamsSchema = z.object({
+  id: z
+    .string()
+    .trim()
+    .regex(/^\d+$/, "Invalid booking ID")
+    .transform((val) => Number(val))
+    .refine((num) => Number.isSafeInteger(num) && num > 0, {
+      message: "Invalid booking ID",
+    }),
+});
+
 export const BookingValidations = {
   createBookingValidationSchema,
+  bookingIdParamsSchema,
 };
